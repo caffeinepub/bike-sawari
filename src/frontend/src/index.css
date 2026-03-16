@@ -1,0 +1,124 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Vibrant Indian palette — saffron orange + forest green + cream */
+    --background: 0.97 0.015 85;
+    --foreground: 0.18 0.04 30;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 30;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 30;
+
+    /* Saffron / deep orange */
+    --primary: 0.65 0.19 48;
+    --primary-foreground: 1 0 0;
+
+    /* Forest green */
+    --secondary: 0.42 0.12 155;
+    --secondary-foreground: 1 0 0;
+
+    --muted: 0.93 0.02 85;
+    --muted-foreground: 0.52 0.04 60;
+
+    /* Warm amber accent */
+    --accent: 0.82 0.16 80;
+    --accent-foreground: 0.18 0.04 30;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.88 0.03 80;
+    --input: 0.88 0.03 80;
+    --ring: 0.65 0.19 48;
+
+    --radius: 0.75rem;
+
+    --chart-1: 0.65 0.19 48;
+    --chart-2: 0.42 0.12 155;
+    --chart-3: 0.82 0.16 80;
+    --chart-4: 0.55 0.22 25;
+    --chart-5: 0.7 0.15 210;
+
+    --sidebar: 0.97 0.015 85;
+    --sidebar-foreground: 0.18 0.04 30;
+    --sidebar-primary: 0.65 0.19 48;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.93 0.02 85;
+    --sidebar-accent-foreground: 0.18 0.04 30;
+    --sidebar-border: 0.88 0.03 80;
+    --sidebar-ring: 0.65 0.19 48;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+/* Decorative mandala-like pattern for hero overlay */
+.hero-pattern {
+  background-image: radial-gradient(
+      circle at 20% 50%,
+      oklch(0.65 0.19 48 / 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      oklch(0.42 0.12 155 / 0.15) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 60% 80%,
+      oklch(0.82 0.16 80 / 0.2) 0%,
+      transparent 35%
+    );
+}
+
+/* Rangoli-inspired card accent */
+.bike-card-accent {
+  position: relative;
+  overflow: hidden;
+}
+.bike-card-accent::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: oklch(0.82 0.16 80 / 0.15);
+  pointer-events: none;
+}
+
+.status-pending {
+  @apply bg-yellow-100 text-yellow-800 border-yellow-200;
+}
+.status-active {
+  @apply bg-green-100 text-green-800 border-green-200;
+}
+.status-completed {
+  @apply bg-gray-100 text-gray-600 border-gray-200;
+}
+.status-cancelled {
+  @apply bg-red-100 text-red-700 border-red-200;
+}
